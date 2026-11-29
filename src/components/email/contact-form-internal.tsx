@@ -51,7 +51,7 @@ function ContactFormInternal({
               </Row>
               <Row>
                 <Heading
-                  className='my-0 text-[#641213]'
+                  className='my-0'
                   as='h3'
                 >
                   Νέα υποβολή φόρμας
@@ -71,7 +71,7 @@ function ContactFormInternal({
                 <Column>
                   <Heading
                     as='h4'
-                    className='my-0 leading-6 text-[#641213]'
+                    className='my-0 leading-6'
                   >
                     Ονοματεπώνυμο:
                   </Heading>
@@ -82,7 +82,7 @@ function ContactFormInternal({
                 <Column>
                   <Heading
                     as='h4'
-                    className='my-0 leading-6 text-[#641213]'
+                    className='my-0 leading-6'
                   >
                     Email:
                   </Heading>
@@ -98,7 +98,7 @@ function ContactFormInternal({
                 <Column>
                   <Heading
                     as='h4'
-                    className='my-0 leading-6 text-[#641213]'
+                    className='my-0 leading-6'
                   >
                     Τηλέφωνο:
                   </Heading>
@@ -114,7 +114,7 @@ function ContactFormInternal({
                 <Column>
                   <Heading
                     as='h4'
-                    className='my-0 leading-6 text-[#641213]'
+                    className='my-0 leading-6'
                   >
                     Μήνυμα:
                   </Heading>
