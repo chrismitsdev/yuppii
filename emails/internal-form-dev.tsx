@@ -38,7 +38,7 @@ export default function ContactFormInternal() {
                 <Link href='https://yuppii.gr/gr'>
                   <Img
                     className='w-full'
-                    src='https://4y4jwmfhzutn57mw.myfritz.net:47971/nas/filelink.lua?id=04bcdecd70a484c5'
+                    src='https://www.yuppii.gr/email-logo.png'
                     alt='Yuppii luna park logo'
                   />
                 </Link>
