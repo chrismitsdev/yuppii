@@ -31,7 +31,7 @@ export default function ContactFormInternal() {
         />
       </Head>
       <Tailwind>
-        <Body className='m-0 bg-[#cee9ef] text-[#020303]'>
+        <Body className='m-0 bg-[#fcf6ee] text-black'>
           <Container className='max-w-xl'>
             <Section className='px-4 pt-8 pb-6'>
               <Row className='mb-8'>
@@ -45,7 +45,7 @@ export default function ContactFormInternal() {
               </Row>
               <Row>
                 <Heading
-                  className='my-0'
+                  className='my-0 text-[#641213]'
                   as='h3'
                 >
                   Νέα υποβολή φόρμας
@@ -55,7 +55,7 @@ export default function ContactFormInternal() {
 
             <Hr
               style={{
-                borderTop: '1px solid #020303'
+                borderTop: '1px solid #641213'
               }}
               className='my-0'
             />
@@ -65,7 +65,7 @@ export default function ContactFormInternal() {
                 <Column>
                   <Heading
                     as='h4'
-                    className='my-0 leading-6'
+                    className='my-0 leading-6 text-[#641213]'
                   >
                     Ονοματεπώνυμο:
                   </Heading>
@@ -76,12 +76,12 @@ export default function ContactFormInternal() {
                 <Column>
                   <Heading
                     as='h4'
-                    className='my-0 leading-6'
+                    className='my-0 leading-6 text-[#641213]'
                   >
                     Email:
                   </Heading>
                   <Link
-                    className='text-sm leading-6'
+                    className='text-sm leading-6 text-[#641213]'
                     href={`mailto:maria@example.com`}
                   >
                     maria@example.com
@@ -92,12 +92,12 @@ export default function ContactFormInternal() {
                 <Column>
                   <Heading
                     as='h4'
-                    className='my-0 leading-6'
+                    className='my-0 leading-6 text-[#641213]'
                   >
                     Τηλέφωνο:
                   </Heading>
                   <Link
-                    className='text-sm leading-6'
+                    className='text-sm leading-6 text-[#641213]'
                     href={`tel:+306900000000`}
                   >
                     +306900000000
@@ -108,7 +108,7 @@ export default function ContactFormInternal() {
                 <Column>
                   <Heading
                     as='h4'
-                    className='my-0 leading-6'
+                    className='my-0 leading-6 text-[#641213]'
                   >
                     Μήνυμα:
                   </Heading>
