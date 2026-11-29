@@ -15,12 +15,11 @@ import {
   safeParse,
   setSpecificMessage,
   string,
+  transform,
   trim
 } from 'valibot'
 import {sendContactForm} from '@/src/lib/send-contact-form'
 import {bannedPatterns} from '@/src/lib/utils'
-
-const allowedProviders = ['@gmail.com', '@icloud.com', '@yahoo.com']
 
 setSpecificMessage(string, 'Πρέπει να είναι γράμματα & αριθμοί', 'el')
 setSpecificMessage(string, 'Must contain only letters & numbers', 'en')
@@ -49,25 +48,18 @@ const ContactFormSchema = object({
     string(),
     nonEmpty(),
     trim(),
-    email(getValibotMessage('Μη έγκυρη μορφή email', 'Invalid email format')),
-    check(
-      (input) => allowedProviders.some((provider) => input.endsWith(provider)),
-      getValibotMessage(
-        'Αποδεκτοί πάροχοι email: gmail, icloud, yahoo',
-        'Accepted email providers: gmail, icloud, yahoo'
-      )
-    )
+    email(getValibotMessage('Μη έγκυρη μορφή email', 'Invalid email format'))
   ),
   phone: pipe(
     string(),
     nonEmpty(),
     trim(),
+    // Drop spaces, dashes, dots and brackets; a leading 00 means +.
+    transform((input) => input.replace(/[\s\-.()]/g, '').replace(/^00/, '+')),
+    // Greek numbers (10 digits, optionally +30) or any international number.
     regex(
-      /^\d{10,}$/,
-      getValibotMessage(
-        'Μη έγκυρη μορφή αριθμού τηλεφώνου',
-        'Invalid phone number format'
-      )
+      /^(\+30)?\d{10}$|^\+\d{8,15}$/,
+      getValibotMessage('Μη έγκυρος αριθμός τηλεφώνου', 'Invalid phone number')
     )
   ),
   message: pipe(
@@ -101,6 +93,11 @@ export async function contactFormAction(
   _prevState: ContactFormActionState,
   formData: FormData
 ): Promise<ContactFormActionState> {
+  // Honeypot: hidden from people, so only bots fill it in. Pretend success.
+  if (formData.get('website')) {
+    return {...successState}
+  }
+
   const data = Object.fromEntries(formData) as ContactFormData
 
   // Valibot
@@ -132,14 +129,16 @@ export async function contactFormAction(
     }
   }
 
-  return {
-    data: {
-      fullname: '',
-      email: '',
-      phone: '',
-      message: ''
-    },
-    errors: {},
-    ok: true
-  }
+  return {...successState}
+}
+
+const successState: ContactFormActionState = {
+  data: {
+    fullname: '',
+    email: '',
+    phone: '',
+    message: ''
+  },
+  errors: {},
+  ok: true
 }

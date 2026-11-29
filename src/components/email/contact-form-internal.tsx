@@ -37,7 +37,7 @@ function ContactFormInternal({
         />
       </Head>
       <Tailwind>
-        <Body className='m-0 bg-[#cee9ef] text-[#020303]'>
+        <Body className='m-0 bg-[#fcf6ee] text-black'>
           <Container className='max-w-xl'>
             <Section className='px-4 pt-8 pb-6'>
               <Row className='mb-8'>
@@ -61,7 +61,7 @@ function ContactFormInternal({
 
             <Hr
               style={{
-                borderTop: '1px solid #020303'
+                borderTop: '1px solid #641213'
               }}
               className='my-0'
             />
@@ -87,7 +87,7 @@ function ContactFormInternal({
                     Email:
                   </Heading>
                   <Link
-                    className='text-sm leading-6'
+                    className='text-sm leading-6 text-[#641213]'
                     href={`mailto:${email}`}
                   >
                     {email}
@@ -103,7 +103,7 @@ function ContactFormInternal({
                     Τηλέφωνο:
                   </Heading>
                   <Link
-                    className='text-sm leading-6'
+                    className='text-sm leading-6 text-[#641213]'
                     href={`tel:${phone}`}
                   >
                     {phone}

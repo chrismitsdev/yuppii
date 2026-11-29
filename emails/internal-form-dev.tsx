@@ -31,14 +31,14 @@ export default function ContactFormInternal() {
         />
       </Head>
       <Tailwind>
-        <Body className='m-0 bg-[#cee9ef] text-[#020303]'>
+        <Body className='m-0 bg-[#fcf6ee] text-black'>
           <Container className='max-w-xl'>
             <Section className='px-4 pt-8 pb-6'>
               <Row className='mb-8'>
                 <Link href='https://yuppii.gr/gr'>
                   <Img
                     className='w-full'
-                    src='https://4y4jwmfhzutn57mw.myfritz.net:47971/nas/filelink.lua?id=04bcdecd70a484c5'
+                    src='https://www.yuppii.gr/email-logo.png'
                     alt='Yuppii luna park logo'
                   />
                 </Link>
@@ -55,7 +55,7 @@ export default function ContactFormInternal() {
 
             <Hr
               style={{
-                borderTop: '1px solid #020303'
+                borderTop: '1px solid #641213'
               }}
               className='my-0'
             />
@@ -69,7 +69,7 @@ export default function ContactFormInternal() {
                   >
                     Ονοματεπώνυμο:
                   </Heading>
-                  <Text className='my-0'>Christos Mitsiaris</Text>
+                  <Text className='my-0'>Maria Papadopoulou</Text>
                 </Column>
               </Row>
               <Row className='mb-6'>
@@ -81,10 +81,10 @@ export default function ContactFormInternal() {
                     Email:
                   </Heading>
                   <Link
-                    className='text-sm leading-6'
-                    href={`mailto:chrismits88@gmail.com`}
+                    className='text-sm leading-6 text-[#641213]'
+                    href={`mailto:maria@example.com`}
                   >
-                    chrismits88@gmail.com
+                    maria@example.com
                   </Link>
                 </Column>
               </Row>
@@ -97,10 +97,10 @@ export default function ContactFormInternal() {
                     Τηλέφωνο:
                   </Heading>
                   <Link
-                    className='text-sm leading-6'
-                    href={`tel:+306973993703`}
+                    className='text-sm leading-6 text-[#641213]'
+                    href={`tel:+306900000000`}
                   >
-                    +306973993703
+                    +306900000000
                   </Link>
                 </Column>
               </Row>
