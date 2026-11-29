@@ -16,3 +16,16 @@ You can take a look at the website [here](https://yuppii.gr).
 - [Valibot](https://valibot.dev/) schema & data validation library
 - [Resend](https://resend.com/home) API for sending transactional emails
 - [RHT](https://react-hot-toast.com/) beatiful toast notifications library
+
+## Contact form
+
+The contact form needs these environment variables (in `.env.local` for development, in Vercel for production):
+
+| Variable             | Example                               | Notes                                  |
+| -------------------- | ------------------------------------- | -------------------------------------- |
+| `RESEND_API_KEY`     | `re_…`                                | Resend API key                         |
+| `CONTACT_EMAIL_FROM` | `Yuppii Luna Park <info@example.com>` | Must be on a domain verified in Resend |
+| `CONTACT_EMAIL_TO`   | `owner@example.com`                   | Recipient(s), comma-separated          |
+| `CONTACT_EMAIL_CC`   | `dev@example.com`                     | Optional, comma-separated              |
+
+Replies go straight to the visitor (the email's reply-to is their address). The subject is tagged `(Preview)` on Vercel preview deployments and `(Dev mode)` locally.

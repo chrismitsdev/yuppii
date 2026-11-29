@@ -69,7 +69,7 @@ export default function ContactFormInternal() {
                   >
                     Ονοματεπώνυμο:
                   </Heading>
-                  <Text className='my-0'>Christos Mitsiaris</Text>
+                  <Text className='my-0'>Maria Papadopoulou</Text>
                 </Column>
               </Row>
               <Row className='mb-6'>
@@ -82,9 +82,9 @@ export default function ContactFormInternal() {
                   </Heading>
                   <Link
                     className='text-sm leading-6'
-                    href={`mailto:chrismits88@gmail.com`}
+                    href={`mailto:maria@example.com`}
                   >
-                    chrismits88@gmail.com
+                    maria@example.com
                   </Link>
                 </Column>
               </Row>
@@ -98,9 +98,9 @@ export default function ContactFormInternal() {
                   </Heading>
                   <Link
                     className='text-sm leading-6'
-                    href={`tel:+306973993703`}
+                    href={`tel:+306900000000`}
                   >
-                    +306973993703
+                    +306900000000
                   </Link>
                 </Column>
               </Row>

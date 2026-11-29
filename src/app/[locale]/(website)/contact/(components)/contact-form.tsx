@@ -55,6 +55,15 @@ function ContactForm() {
           action={action}
           noValidate
         >
+          {/* Honeypot: off-screen, so only bots fill it in */}
+          <input
+            className='absolute -left-[9999px] size-px opacity-0'
+            type='text'
+            name='website'
+            tabIndex={-1}
+            autoComplete='off'
+            aria-hidden
+          />
           <div className='mb-6 space-y-6'>
             <FormField
               icon={UserIcon}
