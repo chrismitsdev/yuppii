@@ -2,7 +2,6 @@ import {
   Body,
   Column,
   Container,
-  Font,
   Head,
   Heading,
   Hr,
@@ -24,20 +23,12 @@ function ContactFormInternal({
 }: ContactFormActionState['data']) {
   return (
     <Html>
-      <Head>
-        <Font
-          webFont={{
-            url: 'https://fonts.gstatic.com/s/arima/v5/neIFzCqmt4Aup9CG_oC-Nw.woff2',
-            format: 'woff2'
-          }}
-          fontFamily='Arima'
-          fontWeight={400}
-          fontStyle='normal'
-          fallbackFontFamily='Verdana'
-        />
-      </Head>
+      <Head />
       <Tailwind>
-        <Body className='m-0 bg-[#fcf6ee] text-black'>
+        <Body
+          className='m-0 bg-[#fcf6ee] text-black'
+          style={{fontFamily: 'Verdana, Geneva, sans-serif'}}
+        >
           <Container className='max-w-xl'>
             <Section className='px-4 pt-8 pb-6'>
               <Row className='mb-8'>
