@@ -1,5 +1,7 @@
 'use server'
 
+import {clientIp, isBotSubmission, isSpamLike} from '@chrismitsdev/contact-mail'
+import {headers} from 'next/headers'
 import type {Locale} from 'next-intl'
 import {
   check,
@@ -18,8 +20,8 @@ import {
   transform,
   trim
 } from 'valibot'
-import {sendContactForm} from '@/src/lib/send-contact-form'
-import {bannedPatterns} from '@/src/lib/utils'
+import {ContactFormInternal} from '@/src/components/email/contact-form-internal'
+import {contactMailer} from '@/src/lib/contact-mailer'
 
 setSpecificMessage(string, 'Πρέπει να είναι γράμματα & αριθμοί', 'el')
 setSpecificMessage(string, 'Must contain only letters & numbers', 'en')
@@ -67,7 +69,7 @@ const ContactFormSchema = object({
     nonEmpty(),
     trim(),
     check(
-      (input) => !bannedPatterns.some((pattern) => pattern.test(input)),
+      (input) => !isSpamLike(input),
       getValibotMessage(
         'Βρέθηκε ανεπιθύμητο μήνυμα. Δοκιμάστε να αναδιατυπώσετε.',
         'Spam-like message detected. Try rephrasing.'
@@ -93,8 +95,8 @@ export async function contactFormAction(
   _prevState: ContactFormActionState,
   formData: FormData
 ): Promise<ContactFormActionState> {
-  // Honeypot: hidden from people, so only bots fill it in. Pretend success.
-  if (formData.get('website')) {
+  // Honeypot or filled in too fast: only bots do that. Pretend success.
+  if (isBotSubmission(formData)) {
     return {...successState}
   }
 
@@ -118,9 +120,15 @@ export async function contactFormAction(
     }
   }
 
-  // Resend
-  const error = await sendContactForm(result.output)
-  if (error) {
+  // Resend, rate-limited per IP. Rate-limited and failed sends both show the
+  // generic "try again later" error
+  const sent = await contactMailer.send({
+    ip: clientIp(await headers()),
+    replyTo: result.output.email,
+    fields: result.output,
+    content: {react: ContactFormInternal(result.output)}
+  })
+  if (!sent.ok) {
     return {
       data: result.output,
       errors: {},

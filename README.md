@@ -29,3 +29,5 @@ The contact form needs these environment variables (in `.env.local` for developm
 | `CONTACT_EMAIL_CC`   | `dev@example.com`                     | Optional, comma-separated              |
 
 Replies go straight to the visitor (the email's reply-to is their address). The subject is tagged `(Preview)` on Vercel preview deployments and `(Dev mode)` locally.
+
+Sending, bot checks, the content filter and rate limiting (3 per IP per 10 minutes, 10 per day) come from [`@chrismitsdev/contact-mail`](https://github.com/chrismitsdev/contact-mail). Rate limiting uses `CONTACT_REDIS_KV_REST_API_URL` and `_TOKEN` (the shared Upstash database, Production and Preview only); without them, locally, it's off.

@@ -50,37 +50,5 @@ export function getCategoryIcon(categoryId: string): LucideIcon {
  * multi-word: single words like "service" or "content" also appear in real
  * enquiries. The honeypot field in the form catches most bots anyway.
  */
-export const bannedPatterns = [
-  // Traffic / lead-generation pitches
-  /\bmaximize reach\b/i,
-  /\bturn visitors into opportunities\b/i,
-  /\btargeted visitors\b/i,
-  /\bboost your traffic\b/i,
-  /\blet['’]s boost\b/i,
-  /\bgenerate leads\b/i,
-  /\blow website leads\b/i,
-  /\blead generation\b/i,
-  /\bget increased leads\b/i,
-
-  // Trials / packages
-  /\bno-cost trial\b/i,
-  /\bfree trial\b/i,
-
-  // SEO / content / social pitches
-  /\bsearch ranking\b/i,
-  /\bauthor blog posts\b/i,
-  /\bsocial channels\b/i,
-  /\bhire me\b/i,
-
-  // URL shorteners
-  /\bow\.ly\b/i,
-  /\bcutt\.ly\b/i,
-  /\bt\.ly\b/i,
-  /\bbit\.ly\b/i,
-  /\btinyurl\b/i,
-
-  // Misc
-  /\bweight loss\b/i
-]
 
 export const PHONE = '+306973433980'
