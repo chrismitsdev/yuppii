@@ -238,6 +238,9 @@
             },
             "api": {
               "description": "An error occurred while contacting the email service. Please try again later."
+            },
+            "rateLimited": {
+              "description": "You've sent several messages in a short time. Please try again in a few minutes."
             }
           }
         }

@@ -83,7 +83,7 @@ type ContactFormErrors = Partial<Record<keyof ContactFormData, string>>
 type ContactFormResponse =
   | {ok: null}
   | {ok: true}
-  | {ok: false; type: 'validation' | 'api'}
+  | {ok: false; type: 'validation' | 'api' | 'rateLimited'}
 
 export type ContactFormActionState = {
   data: ContactFormData
@@ -120,8 +120,7 @@ export async function contactFormAction(
     }
   }
 
-  // Resend, rate-limited per IP. Rate-limited and failed sends both show the
-  // generic "try again later" error
+  // Resend, rate-limited per IP (3 per 10 minutes, 10 per day)
   const sent = await contactMailer.send({
     ip: clientIp(await headers()),
     replyTo: result.output.email,
@@ -133,7 +132,7 @@ export async function contactFormAction(
       data: result.output,
       errors: {},
       ok: false,
-      type: 'api'
+      type: sent.reason === 'rate-limited' ? 'rateLimited' : 'api'
     }
   }
 
