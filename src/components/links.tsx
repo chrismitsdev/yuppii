@@ -1,4 +1,6 @@
-import {FacebookIcon, InstagramIcon, MapPinIcon} from 'lucide-react'
+import {MapPinIcon} from 'lucide-react'
+import {FacebookIcon} from '@/src/components/icons/facebook-icon'
+import {InstagramIcon} from '@/src/components/icons/instagram-icon'
 import {IconButton} from '@/src/components/ui/icon-button'
 
 function FacebookIconButton() {
