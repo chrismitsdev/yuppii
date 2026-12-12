@@ -8,7 +8,9 @@
       "!.next",
       "!dist",
       "!build",
-      "!**/pnpm-lock.yaml"
+      "!**/pnpm-lock.yaml",
+      "!**/pnpm-workspace.yaml",
+      "!**/__fixtures__"
     ]
   },
   "vcs": {
@@ -37,11 +39,8 @@
       }
     },
     "domains": {
-      "react": "recommended",
       "types": "recommended",
-      "project": "recommended",
-      "next": "recommended",
-      "tailwind": "recommended"
+      "project": "recommended"
     }
   },
   "assist": {

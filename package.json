@@ -1,16 +1,17 @@
 {
-  "name": "next-yuppii",
+  "name": "yuppii",
   "version": "0.1.0",
   "private": true,
   "scripts": {
     "prepare": "husky",
-    "dev": "next dev --turbopack",
+    "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "typecheck": "tsc",
+    "typecheck": "next typegen && tsc",
     "lint": "biome check",
+    "check": "pnpm typecheck && pnpm lint",
     "email": "email dev",
-    "clean": "rimraf .next node_modules pnpm-lock.yaml"
+    "clean": "rimraf node_modules .next pnpm-lock.yaml"
   },
   "devDependencies": {
     "@adamscybot/react-leaflet-component-marker": "^2.0.3",
@@ -48,5 +49,5 @@
     "valibot": "^1.6.0",
     "vaul": "^1.1.2"
   },
-  "packageManager": "pnpm@11.22.0"
+  "packageManager": "pnpm@12.28.0"
 }
