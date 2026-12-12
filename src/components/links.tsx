@@ -7,6 +7,7 @@ function FacebookIconButton() {
   return (
     <IconButton
       aria-label='Visit our Facebook page (Opens in new tab)'
+      variant='ghost'
       asChild
     >
       <a
@@ -24,6 +25,7 @@ function InstagramIconButton() {
   return (
     <IconButton
       aria-label='Visit our Instagram page (Opens in new tab)'
+      variant='ghost'
       asChild
     >
       <a
@@ -41,6 +43,7 @@ function GoogleMapsIconButton() {
   return (
     <IconButton
       aria-label='Get directions on Google Maps (opens in new tab)'
+      variant='ghost'
       asChild
     >
       <a

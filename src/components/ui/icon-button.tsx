@@ -40,8 +40,10 @@ const iconButtonProps = cva(
         ghost: [
           'bg-transparent',
           'text-foreground',
-          'hover:bg-secondary',
-          'focus-visible:bg-secondary'
+          'hover:bg-primary',
+          'hover:text-primary-foreground',
+          'focus-visible:bg-primary',
+          'focus-visible:text-primary-foreground'
         ]
       },
       size: {
