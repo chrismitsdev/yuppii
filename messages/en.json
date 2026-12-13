@@ -241,6 +241,9 @@
             },
             "rateLimited": {
               "description": "You've sent several messages in a short time. Please try again in a few minutes."
+            },
+            "tooFast": {
+              "description": "The form was sent too quickly. Please wait a few seconds and send it again."
             }
           }
         }
