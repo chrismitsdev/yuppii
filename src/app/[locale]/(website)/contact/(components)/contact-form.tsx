@@ -1,5 +1,6 @@
 'use client'
 
+import {ContactHoneypot} from '@chrismitsdev/contact-mail/react'
 import {
   LoaderCircleIcon,
   MailIcon,
@@ -9,7 +10,7 @@ import {
   UserIcon
 } from 'lucide-react'
 import {useLocale, useTranslations} from 'next-intl'
-import {useActionState, useEffect, useState} from 'react'
+import {useActionState, useEffect} from 'react'
 import {toast} from 'react-hot-toast'
 import {Section} from '@/src/components/section'
 import {Button} from '@/src/components/ui/button'
@@ -34,13 +35,6 @@ function ContactForm() {
     initialState
   )
   const t = useTranslations('Pages.Contact.ContactForm')
-  // When the form appeared; sends within seconds of it are bots
-  const [startedAt, setStartedAt] = useState('')
-
-  useEffect(() => {
-    setStartedAt(String(Date.now()))
-  }, [])
-
   useEffect(() => {
     if (state.ok === null) return
 
@@ -61,20 +55,7 @@ function ContactForm() {
           action={action}
           noValidate
         >
-          {/* Honeypot: off-screen, so only bots fill it in */}
-          <input
-            className='absolute left-[-9999px] size-px opacity-0'
-            type='text'
-            name='website'
-            tabIndex={-1}
-            autoComplete='off'
-            aria-hidden
-          />
-          <input
-            type='hidden'
-            name='startedAt'
-            value={startedAt}
-          />
+          <ContactHoneypot />
           <div className='mb-6 space-y-6'>
             <FormField
               icon={UserIcon}
