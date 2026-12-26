@@ -44,7 +44,7 @@
     "react-hot-toast": "^2.6.1",
     "react-leaflet": "^5.0.0",
     "resend": "^6.48.0",
-    "rimraf": "^6.1.5",
+    "rimraf": "^6.1.6",
     "sharp": "^0.35.6",
     "tailwind-merge": "^3.7.3",
     "tailwindcss": "^4.3.5",
