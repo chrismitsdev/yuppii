@@ -812,8 +812,8 @@ packages:
     cpu: [x64]
     os: [win32]
 
-  '@isaacs/nonrecursive-glob-match@1.1.10':
-    resolution: {integrity: sha512-pQMvZGBgtTvvolXXMI9LP5wlvBWgSXYV9tsjn46E7oh6+LSm+xKCLwBEGblk6XUlyjcbKd1m4khoIwaiMCXs+w==}
+  '@isaacs/nonrecursive-glob-match@1.1.11':
+    resolution: {integrity: sha512-sOusAQgGncjOTVw+B4F9fZOiyW4Azu+iMCg7zGOSCCUE6G3NgYL7FITkl2vb1sKbSTbZq+7vbd9OYqcGi4ls2g==}
 
   '@jridgewell/gen-mapping@0.3.13':
     resolution: {integrity: sha512-2kkt/7niJ6MgEPxF0bYdQ6etZaA+fQvDcLKckhy1yIQOzaoKjBBjSj63/aLVjYE3qhRt5dvM+uUyfCg6UKCBbA==}
@@ -2519,8 +2519,8 @@ packages:
     resolution: {integrity: sha512-FJhYRoDaiatfEkUK8HKlicmu/3SGFD51q3itKDGoSTysQJBnfOcxU5GxnhE1E6soB76MbT0MBtnKJuXyAx+96Q==}
     engines: {node: '>=6'}
 
-  glob@15.0.10:
-    resolution: {integrity: sha512-hl78sqljbrc9wePN2ymY7j+5MHz9cke4ts6N8mz319Iviiky46bDXhtP1mInQgxegnnF87aINzYCv+JKpPxA2Q==}
+  glob@15.0.12:
+    resolution: {integrity: sha512-Ahx4V6mD0SUirAdkdd/PyxUIsoO0GOJH2gdqqkd6/X/6dGVay2G64j9V3hcFMRFEhCPLdXE3UXjV6dmDaWfi6w==}
     engines: {node: 20 || >=22}
 
   goober@2.2.0:
@@ -2716,8 +2716,8 @@ packages:
     resolution: {integrity: sha512-VP79XUPxV2CigYP3jWwAUFSku2aKqBH7uTAapFWCBqutsbmDo96KY5o8uh6U+/YSIn5OxJnXp73beVkpqMIGhA==}
     engines: {node: '>=18'}
 
-  minimatch@11.0.22:
-    resolution: {integrity: sha512-1/hfIjxy9W/DwrhEJSixQiEok82IMlLFK8Wsov3AkQrDz4nYD2jkRhSApxw0enJAodDGUf6Z14aS0IFj5f9SxA==}
+  minimatch@11.0.23:
+    resolution: {integrity: sha512-WHiydKyU5ZyO/Oyu3Cvgzx/P6Gxh8B7Gef9f+AprkOKVyFkCFuxPxvf1zCG1RUiQ1XkKINqazRCtpQSWgAm4Hw==}
     engines: {node: 20 || >=22}
 
   minimist@1.2.8:
@@ -3628,7 +3628,7 @@ snapshots:
   '@img/sharp-win32-x64@0.35.6':
     optional: true
 
-  '@isaacs/nonrecursive-glob-match@1.1.10': {}
+  '@isaacs/nonrecursive-glob-match@1.1.11': {}
 
   '@jridgewell/gen-mapping@0.3.13':
     dependencies:
@@ -5112,9 +5112,9 @@ snapshots:
 
   get-nonce@1.0.1: {}
 
-  glob@15.0.10:
+  glob@15.0.12:
     dependencies:
-      minimatch: 11.0.22
+      minimatch: 11.0.23
       path-scurry: 4.1.5
 
   goober@2.2.0(csstype@3.2.4):
@@ -5257,9 +5257,9 @@ snapshots:
 
   mimic-function@5.0.1: {}
 
-  minimatch@11.0.22:
+  minimatch@11.0.23:
     dependencies:
-      '@isaacs/nonrecursive-glob-match': 1.1.10
+      '@isaacs/nonrecursive-glob-match': 1.1.11
       brace-expansion: 5.1.6
 
   minimist@1.2.8: {}
@@ -5565,7 +5565,7 @@ snapshots:
 
   rimraf@6.1.6:
     dependencies:
-      glob: 15.0.10
+      glob: 15.0.12
       package-json-from-dist: 1.0.1
 
   rolldown@1.6.0:
