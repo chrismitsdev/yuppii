@@ -38,7 +38,7 @@ function FormField({
       )}
     >
       <div className='flex items-center gap-2'>
-        <Icon className='w-4 h-lh' />
+        <Icon className='w-4 h-lh shrink-0' />
         <Typography
           className='grow'
           variant='small'
@@ -46,14 +46,6 @@ function FormField({
         >
           <label htmlFor={id}>{label}</label>
         </Typography>
-        {error && (
-          <Typography
-            className='text-red-600'
-            variant='mini'
-          >
-            {error}
-          </Typography>
-        )}
       </div>
 
       {fieldType === 'input' ? (
@@ -77,6 +69,15 @@ function FormField({
           aria-disabled={disabled}
           rows={4}
         />
+      )}
+
+      {error && (
+        <Typography
+          className='block text-red-600'
+          variant='mini'
+        >
+          {error}
+        </Typography>
       )}
     </div>
   )
