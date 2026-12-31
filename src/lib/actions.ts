@@ -1,6 +1,12 @@
 'use server'
 
-import {botSignal, clientIp, isSpamLike} from '@chrismitsdev/contact-mail'
+import {
+  botSignal,
+  clientIp,
+  isSpamLike,
+  isValidPhone,
+  normalizePhone
+} from '@chrismitsdev/contact-mail'
 import {headers} from 'next/headers'
 import type {Locale} from 'next-intl'
 import {
@@ -13,7 +19,6 @@ import {
   nonEmpty,
   object,
   pipe,
-  regex,
   safeParse,
   setSpecificMessage,
   string,
@@ -56,12 +61,14 @@ const ContactFormSchema = object({
     string(),
     nonEmpty(),
     trim(),
-    // Drop spaces, dashes, dots and brackets; a leading 00 means +.
-    transform((input) => input.replace(/[\s\-.()]/g, '').replace(/^00/, '+')),
-    // Greek numbers (10 digits, optionally +30) or any international number.
-    regex(
-      /^(\+30)?\d{10}$|^\+\d{8,15}$/,
-      getValibotMessage('Μη έγκυρος αριθμός τηλεφώνου', 'Invalid phone number')
+    transform(normalizePhone),
+    // Greek numbers, or any number with its country code.
+    check(
+      isValidPhone,
+      getValibotMessage(
+        'Μη έγκυρος αριθμός. Για εξωτερικό, βάλτε κωδικό χώρας (π.χ. +359)',
+        'Invalid number. Outside Greece, add the country code (e.g. +44)'
+      )
     )
   ),
   message: pipe(
